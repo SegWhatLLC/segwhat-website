@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Momentoh — Momentoh</title>
+<meta name="description" content="Leave a photo, video or message at a place for a friend to find.">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../momentoh.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header><a href="../get/"><img src="../wordmark.png" alt="Momentoh"></a></header>
+<main>
+<h1>Someone may have left something for you</h1>
+<p>Momentoh lets friends leave a photo, video or message at a real place. You find it by going there.</p>
+<p id="soon">Momentoh is in testing and isn't in the app stores yet. Ask the person who invited you how to join the test.</p>
+<div class="stores">
+<a class="button" id="ios" hidden>Get it for iPhone</a>
+<a class="button" id="android" hidden>Get it for Android</a>
+</div>
+<p>When you get the app, sign up with the phone number that received the invitation.</p>
+<script>
+// Fill these in when each store listing is live.
+const APP_STORE = '';
+const GOOGLE_PLAY = '';
+const isAndroid = /Android/i.test(navigator.userAgent);
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+for (const [id, url, show] of [['ios', APP_STORE, !isAndroid], ['android', GOOGLE_PLAY, !isIOS]]) {
+  if (!url || !show) continue;
+  const link = document.getElementById(id);
+  link.href = url;
+  link.hidden = false;
+  document.getElementById('soon').hidden = true;
+}
+</script>
+</main>
+<footer>
+<p><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../safety.html">Safety</a><a href="../support.html">Support</a><a href="../delete-account.html">Delete account</a></p>
+<p>Momentoh is made by SegWhat LLC. <a href="mailto:info@segwhat.com">info@segwhat.com</a></p>
+</footer>
+</body>
+</html>
